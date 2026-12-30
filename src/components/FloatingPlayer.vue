@@ -31,7 +31,7 @@
         </div>
       </div>
 
-      <span class="fp__time">{{ currentFmt }}</span>
+      <span class="fp__time">{{ currentFmt }} / {{ durationFmt }}</span>
 
       <!-- Close -->
       <button class="fp__btn fp__close" @click="store.close()" aria-label="Close player">
@@ -47,15 +47,21 @@ import { playerStore } from '@/playerStore.js';
 export default {
   name: 'FloatingPlayer',
   data() {
-    return { store: playerStore, current: 0, duration: 0 };
+    return { store: playerStore };
   },
   computed: {
-    pct() { return this.duration ? (this.current / this.duration) * 100 : 0; },
-    currentFmt() {
-      const s = this.current;
-      if (!s) return '0:00';
-      return `${Math.floor(s / 60)}:${Math.floor(s % 60).toString().padStart(2, '0')}`;
-    },
+    pct() { return this.store.duration ? (this.store.current / this.store.duration) * 100 : 0; },
+    currentFmt() { return this.fmt(this.store.current); },
+    durationFmt() { return this.fmt(this.store.duration); },
+  },
+  mounted() {
+    this.store.bindAudio(this.$refs.audio);
+    if (this.store.playing) {
+      this.$nextTick(() => this.$refs.audio?.play());
+    }
+  },
+  beforeUnmount() {
+    this.store.bindAudio(null);
   },
   watch: {
     'store.playing'(val) {
@@ -64,8 +70,6 @@ export default {
       });
     },
     'store.episode'() {
-      this.current = 0;
-      this.duration = 0;
       if (this.store.playing) {
         this.$nextTick(() => this.$refs.audio?.play());
       }
@@ -75,12 +79,15 @@ export default {
     toggle() {
       this.store.playing = !this.store.playing;
     },
-    onTimeUpdate() { this.current = this.$refs.audio.currentTime; },
-    onMeta() { this.duration = this.$refs.audio.duration; },
+    onTimeUpdate() { this.store.current = this.$refs.audio.currentTime; },
+    onMeta() { this.store.duration = this.$refs.audio.duration; },
     seek(e) {
       const rect = this.$refs.scrubber.getBoundingClientRect();
-      const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      this.$refs.audio.currentTime = pct * this.duration;
+      this.store.seek((e.clientX - rect.left) / rect.width);
+    },
+    fmt(s) {
+      if (!s || !Number.isFinite(s)) return '0:00';
+      return `${Math.floor(s / 60)}:${Math.floor(s % 60).toString().padStart(2, '0')}`;
     },
   },
 };

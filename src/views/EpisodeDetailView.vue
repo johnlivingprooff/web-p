@@ -124,13 +124,7 @@ watch(() => route.params.slug, () => {
 });
 
 function playEpisode() {
-  if (isPlaying.value) {
-    playerStore.playing = false;
-  } else if (playerStore.episode?.slug === episode.value.slug) {
-    playerStore.playing = true;
-  } else {
-    playerStore.play(episode.value);
-  }
+  playerStore.toggle(episode.value);
 }
 
 function formatDate(d) {

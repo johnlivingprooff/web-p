@@ -1,9 +1,22 @@
 <template>
-  <section class="podcast" aria-label="Episode list">
+  <section class="podcast" :class="{ 'podcast--featured': latestOnly }" :aria-label="latestOnly ? 'Latest episode' : 'Episode list'">
     <!-- Loading skeletons -->
     <template v-if="loading">
-      <div class="podcast__grid" aria-busy="true" aria-label="Loading episodes">
+      <div v-if="latestOnly" class="podcast__featured" aria-busy="true" aria-label="Loading latest episode">
+        <div class="podcast__skeleton" aria-hidden="true"></div>
+      </div>
+      <div v-else class="podcast__grid" aria-busy="true" aria-label="Loading episodes">
         <div class="podcast__skeleton" v-for="i in PER_PAGE" :key="i" aria-hidden="true"></div>
+      </div>
+    </template>
+
+    <!-- Home: single latest episode -->
+    <template v-else-if="latestOnly">
+      <h6 v-if="latestEpisode" class="podcast__intro reveal">
+        I also talk about some of the things I think about, check out the latest episode
+      </h6>
+      <div v-if="latestEpisode" class="podcast__featured reveal">
+        <LatestEpisodePlayer :episode="latestEpisode" />
       </div>
     </template>
 
@@ -22,7 +35,7 @@
 
     <!-- Pagination -->
     <nav
-      v-if="totalPages > 1"
+      v-if="!latestOnly && totalPages > 1"
       class="podcast__pagination"
       aria-label="Episode pages"
     >
@@ -70,14 +83,17 @@
 </template>
 
 <script>
-import { useRouter } from 'vue-router';
 import EpisodeCard from './EpisodeCard.vue';
+import LatestEpisodePlayer from './LatestEpisodePlayer.vue';
 import { fetchEpisodes } from '@/data/rss.js';
 
 const PER_PAGE = 6;
 
 export default {
-  components: { EpisodeCard },
+  components: { EpisodeCard, LatestEpisodePlayer },
+  props: {
+    latestOnly: { type: Boolean, default: false },
+  },
   data() {
     return {
       PER_PAGE,
@@ -93,6 +109,15 @@ export default {
     pageEpisodes() {
       const start = (this.page - 1) * PER_PAGE;
       return this.episodes.slice(start, start + PER_PAGE);
+    },
+    latestEpisode() {
+      return this.episodes.reduce((latest, ep) => {
+        if (!latest) return ep;
+        const latestDate = new Date(latest.date).getTime() || 0;
+        const epDate = new Date(ep.date).getTime() || 0;
+        if (epDate !== latestDate) return epDate > latestDate ? ep : latest;
+        return (ep.number || 0) > (latest.number || 0) ? ep : latest;
+      }, null);
     },
   },
   async mounted() {
@@ -139,6 +164,26 @@ export default {
   padding: 0 var(--container-pad, clamp(20px, 5vw, 80px)) 80px;
 }
 
+/* Home: single latest episode */
+.podcast--featured {
+  border-top: 1px solid var(--color-border, rgba(0,0,0,0.08));
+  padding-top: 60px;
+}
+
+.podcast__intro {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--color-text-muted, #888);
+  max-width: 480px;
+  margin-bottom: 24px;
+}
+
+.podcast__featured {
+  margin-bottom: 48px;
+}
+
 /* Grid */
 .podcast__grid {
   display: grid;
@@ -159,6 +204,11 @@ export default {
   );
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
+}
+
+.podcast__featured .podcast__skeleton {
+  height: 260px;
+  border-radius: 16px;
 }
 
 @keyframes shimmer {

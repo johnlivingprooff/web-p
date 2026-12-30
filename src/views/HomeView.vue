@@ -17,11 +17,11 @@ export default {
       <Welcome />
     </section>
 
-    <!-- Remaining sections on light background -->
+    <!-- Remaining sections -->
     <div class="content">
       <About />
       <Clients />
-      <Podcast />
+      <Podcast latest-only />
     </div>
   </main>
 </template>
@@ -58,7 +58,7 @@ export default {
   to { transform: scale(1); opacity: 1; }
 }
 
-/* Content wrapper — light background for all other sections */
+/* Content wrapper — dark background for all other sections */
 .content {
   background: var(--color-background, #f5f4f0);
 }
