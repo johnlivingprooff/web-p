@@ -223,9 +223,9 @@ function formatDate(d) {
   background: rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
-  color: var(--color-heading, #0a0a0a);
+  color: var(--c-off-white, #f5f4f0);
   font-family: var(--font-sans);
   font-size: 0.95rem;
   font-weight: 600;
@@ -236,10 +236,6 @@ function formatDate(d) {
   transform: translateY(-2px);
   background: rgba(255, 255, 255, 0.12);
   box-shadow: 0 10px 28px rgba(0,0,0,0.1);
-}
-
-@media (prefers-color-scheme: dark) {
-  .ep-detail__play-btn { color: var(--c-off-white, #f5f4f0); border-color: rgba(255,255,255,0.1); }
 }
 
 .ep-detail__play-icon {

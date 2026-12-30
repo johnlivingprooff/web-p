@@ -75,13 +75,13 @@ export default {
   display: flex;
   align-items: center;
   gap: 14px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.07);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
   padding: 16px 20px;
-  color: var(--color-heading, #0a0a0a);
+  color: var(--c-off-white, #f5f4f0);
   font-family: var(--font-sans);
   user-select: none;
 }
@@ -112,7 +112,7 @@ export default {
 .player__track {
   position: relative;
   height: 3px;
-  background: rgba(10,10,10,0.12);
+  background: rgba(245,244,240,0.15);
   border-radius: 99px;
 }
 
@@ -153,7 +153,7 @@ export default {
 
 .player__time {
   font-size: 0.75rem;
-  color: var(--color-text-muted, #888);
+  color: rgba(245,244,240,0.5);
   white-space: nowrap;
   flex-shrink: 0;
   letter-spacing: 0.03em;
@@ -164,25 +164,13 @@ export default {
   font-size: 0.72rem;
   font-weight: 700;
   font-family: var(--font-sans);
-  color: var(--color-text-muted, #888);
-  background: rgba(10,10,10,0.06);
-  border: 1px solid rgba(10,10,10,0.1);
+  color: rgba(245,244,240,0.5);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
   border-radius: 4px;
   padding: 4px 8px;
   cursor: pointer;
   transition: color 0.2s, background 0.2s;
 }
 .player__speed:hover { color: #0a0a0a; background: rgba(200,245,66,0.2); border-color: var(--c-accent, #c8f542); }
-
-@media (prefers-color-scheme: dark) {
-  .player {
-    background: rgba(255, 255, 255, 0.07);
-    border-color: rgba(255, 255, 255, 0.1);
-    color: var(--c-off-white, #f5f4f0);
-  }
-  .player__track { background: rgba(245,244,240,0.15); }
-  .player__time { color: rgba(245,244,240,0.5); }
-  .player__speed { color: rgba(245,244,240,0.5); background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1); }
-  .player__speed:hover { color: #0a0a0a; }
-}
 </style>
