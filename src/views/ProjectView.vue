@@ -8,7 +8,7 @@
         Live work,<br>in the wild.
       </h1>
       <p class="project-view__sub reveal">
-        Explore live projects in an interactive node. Switch to grid, and open details without leaving the page.
+        Drag the nodes, scroll to zoom, and click any project for details. Press <kbd>Alt+8</kbd> to switch between node and grid.
       </p>
     </div>
     <section class="project-view__galaxy">
@@ -74,6 +74,17 @@ export default {
   color: var(--color-text-muted, #666);
   max-width: 480px;
   line-height: 1.7;
+}
+
+.project-view__sub kbd {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--c-off-white, #f5f4f0);
 }
 
 .project-view__galaxy {

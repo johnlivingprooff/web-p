@@ -33,7 +33,7 @@ npm run build
 Explore live projects via an interactive galaxy UI on the Projects route.
 
 - Open: navigate to `/projects`
-- Deep-link to a project: `/projects/<id>` (e.g. `/projects/habicore-pos`)
+- Deep-link to a project: `/projects/<id>` (e.g. `/projects/pocketflow`)
 - Filter: use the tag chips and search box
 - Toggle: switch between Galaxy and Grid views
 

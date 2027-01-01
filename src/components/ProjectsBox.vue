@@ -56,12 +56,6 @@ export default {
           href: 'https://hospitalmanagementmihr.netlify.app/',
           image: '/imgs/projs/social_cover_2.png',
           desc: 'An Entreprise Grade Hospital Management System to keep track of patients and daily operations'
-        },
-        {
-          title: 'Habicore POS',
-          href: 'https://habicore-pos-frontend.vercel.app/',
-          image: '/imgs/projs/lane-1_catalog-B.png',
-          desc: 'A Sales & Inventory Management software, that also includes Manufacturing functionalities'
         }
       ]
     }

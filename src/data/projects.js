@@ -1,6 +1,16 @@
 // Centralized project metadata used across views/components
 export const projects = [
   {
+    id: 'core81',
+    title: 'Core81',
+    href: '',
+    image: '/imgs/projs/web-apps.png',
+    summary: 'A web-based ERP I am building, starting with the Sales & Procurement module and an integrated POS — bringing orders, purchasing, inventory and checkout into one system.',
+    tags: ['erp', 'pos', 'commerce', 'enterprise', 'platform'],
+    status: 'building',
+    flagship: true,
+  },
+  {
     id: '81px',
     title: '81PIXELS',
     href: 'https://eiteone.org',
@@ -53,15 +63,6 @@ export const projects = [
     summary: 'Agri-science platform to monitor crop plantation.',
     tags: ['agri', 'platform'],
     status: 'building'
-  },
-  {
-    id: 'habicore-pos',
-    title: 'Habicore POS',
-    href: 'https://habicore-pos-frontend.vercel.app/',
-    image: '/imgs/projs/lane-1_catalog-B.png',
-    summary: 'Sales & inventory management with manufacturing features.',
-    tags: ['commerce', 'pos', 'manufacturing'],
-    status: 'live'
   },
   {
     id: 'alo-sales',
