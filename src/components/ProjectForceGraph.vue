@@ -972,7 +972,7 @@ export default {
   .fg:not(.fg--full) { border-radius: 12px; }
   .fg__hint { display: none; }
   .fg__esc-hint { display: none; }
-  .fg__topbar { padding: 14px 16px; }
+  .fg__topbar { padding: 76px 16px 14px; }
   .fg__label { font-size: 0.66rem; max-width: 130px; }
   .fg__core img, .fg__core-ring { width: 58px; height: 58px; }
   .fg__card { display: none; }

@@ -77,3 +77,8 @@ body {
     cursor: url('/main-1.png'), auto !important;
   }
 }
+
+/* Room for the fixed mobile nav bar */
+@media (max-width: 768px) {
+  body { padding-top: 64px; }
+}

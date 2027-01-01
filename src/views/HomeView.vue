@@ -62,4 +62,9 @@ export default {
 .content {
   background: var(--color-background, #f5f4f0);
 }
+
+/* Hero fills the screen behind the initially hidden mobile bar */
+@media (max-width: 768px) {
+  .hero { margin-top: -64px; }
+}
 </style>
