@@ -33,10 +33,11 @@ export default {
 <template>
   <div class="container">
     <div class="nav">
-      <router-link v-if="$route.path === '/projects' || $route.path.startsWith('/projects/') || $route.path === '/podcast' || $route.path.startsWith('/podcast/')" to="/">#johnlivingprooff</router-link>
-      <template v-else>
+      <router-link v-if="$route.path !== '/'" to="/">#johnlivingprooff</router-link>
+      <div v-else class="nav__links">
         <router-link to="/projects">Projects</router-link>
-      </template>
+        <router-link to="/writes">Writes</router-link>
+      </div>
     </div>
     <router-view />
     <Footer />
@@ -60,6 +61,12 @@ export default {
   position: fixed;
   margin-top: 40vh;
   z-index: 10000;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
 
 .nav a {

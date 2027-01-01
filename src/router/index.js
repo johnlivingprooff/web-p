@@ -3,12 +3,16 @@ import HomeView from '../views/HomeView.vue'
 import Projects from '../views/ProjectView.vue'
 import Podcast from '../views/PodcastView.vue'
 import EpisodeDetail from '../views/EpisodeDetailView.vue'
+import Writes from '../views/WritesView.vue'
+import WriteDetail from '../views/WriteDetailView.vue'
 
 export const routes = [
   { path: '/', name: 'home', component: HomeView },
   { path: '/projects/:id?', name: 'projects', component: Projects },
   { path: '/podcast', name: 'podcast', component: Podcast },
   { path: '/podcast/:slug', name: 'episode', component: EpisodeDetail },
+  { path: '/writes', name: 'writes', component: Writes },
+  { path: '/writes/:slug', name: 'write', component: WriteDetail },
 ]
 
 export function scrollBehavior(to, from, savedPosition) {

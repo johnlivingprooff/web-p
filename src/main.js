@@ -4,6 +4,7 @@ import { ViteSSG } from 'vite-ssg'
 import App from './App.vue'
 import { routes, scrollBehavior } from './router'
 import { fetchEpisodes } from './data/rss.js'
+import { writes } from './data/writes.js'
 
 export const createApp = ViteSSG(
   App,
@@ -28,6 +29,8 @@ export async function includedRoutes(paths, routes) {
   return routes.flatMap((route) => {
     if (route.name === 'episode') return episodePaths;
     if (route.name === 'projects') return ['/projects'];
+    if (route.name === 'writes') return ['/writes'];
+    if (route.name === 'write') return writes.map((w) => `/writes/${w.slug}`);
     return [route.path];
   });
 }
