@@ -14,9 +14,10 @@ export const writes = [
     tag: 'Notes',
     excerpt: 'On why I keep reminders I don’t always follow — and how they work less like rules and more like a compass I set for myself.',
     content: [
-      { type: 'p', text: `I think I figured out why I leave my reminders on even though I don't follow them sometimes: maybe they are a subconscious guide toward the direction I'm going, the compass that I installed with the foreknowledge that I will need, but the present understanding that I may not follow it, and the future gratitude that I set it because I look at my phone and I see something I scheduled to do. I remember, "Oh there was a time where I used to do this," and I remember the moment I made the schedule because I needed to remember.` },
-      { type: 'p', text: `Just like I set my bedtime for 21:45 (I don't sleep at 21:45), the reminder to make rest a priority becomes what that little push of notification is. The same thing with my entire calendar routine. The reminders are: "This is the direction you set for yourself. You want to be fit, athletic, and prosperous and this is the direction you had set yourself on."` },
-      { type: 'p', text: `The reminder is really just a reminder, a nudge in case you've lost your way.` },
+      { type: 'p', text: `I think I've figured it out! Why I leave my reminders on, even when I'm not always following them.` },
+      { type: 'p', text: `Maybe they're less about keeping me on schedule and more about keeping my sense of direction. A subconscious guide, a compass I installed with the foreknowledge that I might not follow through every time, but that the little marks on my calendar would remind me of my intentions.` },
+      { type: 'p', text: `I set my bedtime for 21:45. I rarely go to bed at 21:45, but the reminder is there to nudge me towards prioritising rest, intentionally. The same goes for my routines and all the tiny things I've scheduled.` },
+      { type: 'p', text: `The reminders are saying: "This is how you intended to navigate the nuances of success." A gentle redirection, in case you've lost your way.` },
       { type: 'quote', text: 'This is where you said you were going.' },
     ],
   },
